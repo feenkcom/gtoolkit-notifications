@@ -170,9 +170,9 @@ GtNotificationIcebergCredentialsElement >> newCommonInputField [
 	^ BrEditor new
 		text: '';
 		padding: (BlInsets all: 3);
-		border: (BlBorder paint: (Color gray alpha: 0.2) width: 1);
+		border: (BlBorder paint: self theme default subtleBorderColor width: 1);
 		hMatchParent;
-		vFitContent.
+		vFitContent
 ]
 
 { #category : #'instance creation' }
