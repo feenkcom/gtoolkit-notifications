@@ -91,10 +91,15 @@ GtNotificationJobElement >> progressElement [
 
 { #category : #'private - subscriptions' }
 GtNotificationJobElement >> subscribeToJob [
-	self jobDo: [ :aJob | 
-		aJob announcer
-			when: JobEnd send: #onJobEnd: to: self;
-			when: JobChange send: #onJobChange: to: self ].
+	self
+		jobDo: [ :aJob | 
+			aJob announcer weak
+				when: JobEnd
+					send: #onJobEnd:
+					to: self;
+				when: JobChange
+					send: #onJobChange:
+					to: self ]
 ]
 
 { #category : #'private - subscriptions' }

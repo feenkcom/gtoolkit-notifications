@@ -114,9 +114,12 @@ GtNotificationJobWithChildrenElement >> removeJobElementsExcluding: aJobChildren
 { #category : #'private - subscriptions' }
 GtNotificationJobWithChildrenElement >> subscribeToJob [
 	super subscribeToJob.
-	self jobDo: [ :aJob | 
-		aJob announcer
-			when: JobStart send: #onJobStart: to: self ].
+	self
+		jobDo: [ :aJob | 
+			aJob announcer weak
+				when: JobStart
+				send: #onJobStart:
+				to: self ]
 ]
 
 { #category : #'private - updating' }
