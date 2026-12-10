@@ -78,10 +78,10 @@ GtNotificationJob >> state [
 
 { #category : #'private - subscriptions' }
 GtNotificationJob >> subscribeToJob [
-	self job announcer
-		when: JobEnd 
+	self job announcer weak
+		when: JobEnd
 		send: #onJobEnd:
-		to: self.
+		to: self
 ]
 
 { #category : #accessing }

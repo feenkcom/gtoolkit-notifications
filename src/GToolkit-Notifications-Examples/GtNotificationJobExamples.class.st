@@ -51,6 +51,62 @@ GtNotificationJobExamples >> basicNotificationRootJobElement [
 	^ anElement
 ]
 
+{ #category : #'examples - element' }
+GtNotificationJobExamples >> childJobStartAddsElement [
+	<gtExample>
+	<return: #GtNotificationJobWithChildrenElement>
+	| aParentJob aChildJob anEvent anElement aSpace |
+	aParentJob := self job.
+	anEvent := GtNotificationJob new job: aParentJob.
+	anElement := GtNotificationJobWithChildrenElement new notification: anEvent.
+	aSpace := self newSpace.
+	aSpace addChild: anElement.
+	self assert: anElement containerElement childrenCount equals: 0.
+	aChildJob := self job title: 'Child Job'.
+	aParentJob addChild: aChildJob.
+	aChildJob announceStart.
+	aSpace pulse.
+	self assert: anElement containerElement childrenCount equals: 1.
+	anElement actOnElementDetached.
+	^ anElement
+]
+
+{ #category : #'examples - element' }
+GtNotificationJobExamples >> inactiveJobSubscriptionsAreWeak [
+	<gtExample>
+	<return: #GtNotificationJobWithChildrenElement>
+	| anElement anEvent aJob aSpace elementSubscriptions modelSubscriptions |
+	anEvent := self notificationJob.
+	aJob := anEvent job.
+	anElement := self basicNotificationJobWithChildrenElement.
+	anElement notification: anEvent.
+	aSpace := self newSpace.
+	aSpace addChild: anElement.
+	elementSubscriptions := OrderedCollection new.
+	modelSubscriptions := OrderedCollection new.
+	aJob announcer subscriptions
+		subscriptionsOf: anElement
+		do: [ :each | elementSubscriptions add: each ].
+	aJob announcer subscriptions
+		subscriptionsOf: anEvent
+		do: [ :each | modelSubscriptions add: each ].
+	self assert: elementSubscriptions size equals: 3.
+	self assert: modelSubscriptions size equals: 1.
+	self
+		assert: (elementSubscriptions
+				allSatisfy: [ :each | each isKindOf: WeakAnnouncementSubscription ]).
+	self
+		assert: (modelSubscriptions
+				allSatisfy: [ :each | each isKindOf: WeakAnnouncementSubscription ]).
+	anElement actOnElementDetached.
+	elementSubscriptions := OrderedCollection new.
+	aJob announcer subscriptions
+		subscriptionsOf: anElement
+		do: [ :each | elementSubscriptions add: each ].
+	self assert: elementSubscriptions isEmpty.
+	^ anElement
+]
+
 { #category : #'examples - job' }
 GtNotificationJobExamples >> job [
 	<gtExample>
