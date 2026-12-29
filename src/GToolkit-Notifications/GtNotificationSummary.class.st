@@ -11,11 +11,12 @@ Class {
 { #category : #accessing }
 GtNotificationSummary >> initialize [
 	super initialize.
-	
-	updater := BrElementUpdater new
-		element: self
-		selector: #updateSummaryContent.
-	updater postponedDuration: 1 seconds.
+	self background: self theme default contentBackground.
+	self
+		border: (BlBorder paint: self theme status notificationBadgeBackground width: 2).
+
+	updater := BrElementUpdater new element: self selector: #updateSummaryContent.
+	updater postponedDuration: 1 seconds
 ]
 
 { #category : #accessing }
